@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 10B — Sports Equipment Vocabulary</title>
+  <style>
+    :root{--navy:#183153;--blue:#2563eb;--pale:#eff6ff;--ink:#1f2937;--muted:#64748b;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+    header{padding:36px 20px;background:var(--navy);color:var(--white);text-align:center}
+    header h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.7rem)}
+    header p{margin:0;color:#dbeafe}
+    main{width:min(1100px,92%);margin:28px auto 48px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .toolbar p{margin:0;color:var(--muted)}
+    button{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:var(--white);font-size:.95rem;font-weight:700;cursor:pointer}
+    button:hover{background:#1d4ed8}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{padding:18px;border:1px solid #dbe3ef;border-radius:14px;background:var(--white);box-shadow:0 3px 10px #1831530d}
+    .number{display:inline-block;margin-bottom:8px;color:var(--muted);font-size:.85rem}
+    .word{margin:0 0 12px;color:var(--navy);font-size:1.35rem}
+    .label{margin:10px 0 3px;color:var(--blue);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .meaning,.hint{margin:0}
+    .hint-box{margin-top:12px;padding:11px;border-radius:9px;background:var(--pale)}
+    .hidden{display:none}
+    footer{padding:18px;color:var(--muted);text-align:center;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unit 10B: I’m buying running shoes</h1>
+    <p>20 từ vựng thử thách cho người học A0–A1</p>
+  </header>
+  <main>
+    <div class="toolbar">
+      <p>Đọc nghĩa tiếng Việt, đoán từ tiếng Anh, rồi bấm để xem gợi ý.</p>
+      <button id="toggleHints" type="button">Ẩn gợi ý</button>
+    </div>
+    <section class="grid" id="vocabulary" aria-label="Danh sách từ vựng"></section>
+  </main>
+  <footer>English vocabulary practice · Unit 10B</footer>
+  <script>
+    const words = [
+      {word:"mat",meaning:"thảm tập",hint:"Một tấm đệm đặt trên sàn để tập yoga hoặc thể dục."},
+      {word:"racquet",meaning:"vợt",hint:"Dụng cụ có mặt lưới, dùng để đánh bóng trong môn tennis."},
+      {word:"running shoes",meaning:"giày chạy bộ",hint:"Giày thể thao giúp chân thoải mái khi chạy."},
+      {word:"football boots",meaning:"giày đá bóng",hint:"Giày có đế đặc biệt để chơi bóng trên sân."},
+      {word:"football shirt",meaning:"áo bóng đá",hint:"Áo cầu thủ mặc khi thi đấu, thường có số áo."},
+      {word:"sports equipment",meaning:"dụng cụ thể thao",hint:"Những đồ vật cần có để chơi một môn thể thao."},
+      {word:"bicycle",meaning:"xe đạp",hint:"Phương tiện có hai bánh và bàn đạp."},
+      {word:"boots",meaning:"bốt, ủng",hint:"Loại giày cao hơn giày thường, che mắt cá hoặc một phần chân."},
+      {word:"pool",meaning:"hồ bơi",hint:"Nơi có nước để mọi người bơi lội."},
+      {word:"tennis",meaning:"môn quần vợt",hint:"Môn thể thao dùng vợt để đánh bóng qua lưới."},
+      {word:"heavy",meaning:"nặng",hint:"Mô tả một vật khó nâng hoặc mang."},
+      {word:"light",meaning:"nhẹ (trọng lượng)",hint:"Mô tả một vật dễ nâng hoặc mang."},
+      {word:"long",meaning:"dài",hint:"Mô tả thứ có chiều dài lớn."},
+      {word:"pair",meaning:"một đôi",hint:"Hai món giống nhau đi cùng nhau, như hai chiếc giày."},
+      {word:"size",meaning:"cỡ, kích thước",hint:"Thông tin giúp chọn giày vừa chân, như cỡ 38 hoặc 39."},
+      {word:"try on",meaning:"thử mặc / thử mang",hint:"Làm việc này trong cửa hàng để xem đồ có vừa không."},
+      {word:"look for",meaning:"tìm kiếm",hint:"Dùng cụm này khi muốn tìm một món đồ cần mua."},
+      {word:"buy",meaning:"mua",hint:"Trả tiền để có một món đồ."},
+      {word:"wear",meaning:"mặc, mang",hint:"Dùng khi nói về quần áo hoặc giày ở trên người."},
+      {word:"train",meaning:"tập luyện",hint:"Luyện tập thường xuyên để chơi thể thao tốt hơn."}
+    ];
+
+    const vocabulary = document.getElementById("vocabulary");
+    words.forEach((item,index)=>{
+      const card=document.createElement("article");
+      card.className="card";
+      card.innerHTML=`<span class="number">Từ ${index+1}</span>
+        <h2 class="word">${item.word}</h2>
+        <p class="label">Nghĩa tiếng Việt</p><p class="meaning">${item.meaning}</p>
+        <div class="hint-box"><p class="label">Gợi ý đoán từ</p><p class="hint">${item.hint}</p></div>`;
+      vocabulary.appendChild(card);
+    });
+
+    const toggleButton=document.getElementById("toggleHints");
+    let hintsVisible=true;
+    toggleButton.addEventListener("click",()=>{
+      hintsVisible=!hintsVisible;
+      document.querySelectorAll(".hint-box").forEach(box=>box.classList.toggle("hidden",!hintsVisible));
+      toggleButton.textContent=hintsVisible?"Ẩn gợi ý":"Hiện gợi ý";
+    });
+  </script>
+</body>
+</html>
